@@ -25,7 +25,7 @@ Whilst open-sourcing the training data, regional institutions should also be enc
 
 ## Motivation
 
-This work has come out of development of the *Kaytoo* model for the Department of Conservation (New Zealand).  The source data for that project came in multiple formats, from various groups over 16 years.  Most most of the data could not be used at all, whilst the rest was initially converted to the format used for BirdCLEF.  The BirdCLEF format labels presence/absence of species for arbitrary length sound crops.  The model predictions for BirdCLEF models are segment level (5-second) multi-label presence-absence.
+This work has come out of development of the [*Kaytoo*](https://github.com/Wologman/Kaytoo) model for the Department of Conservation (New Zealand).  The source data for that project came in multiple formats, from various groups over 16 years.  Most most of the data could not be used at all, whilst the rest was initially converted to the format used for BirdCLEF.  The BirdCLEF format labels presence/absence of species for arbitrary length sound crops.  The model predictions for BirdCLEF models are segment level (5-second) multi-label presence-absence.
 
 Without annotations the Xeno-Canto and Inaturalist arbitrary length formats have a number of shortcomings: 
 
@@ -41,7 +41,7 @@ On the model output side, uncalibrated segment-level predictions also have some 
 
 * Whilst the model quality (as measured by metrics like average precision, or ROC-AUC) for a given location may be consistent, the scale may not be.  For example a recorder in a windy location could produce a very different distribution to one placed in a sheltered position.  If the two were compared directly with the same threshold and no scaling for background noise, the result could be meaningless.
 
-With a suitable workflow a small portion of the monitoring data can be sub-sampled & manually labelled.  Then we can fairly scale either the prediction scores themselves (for example with [temperature scaling](https://scikit-learn.org/stable/modules/calibration.html#temperature-scaling) or [Platt scaling](https://en.wikipedia.org/wiki/Platt_scaling)), or adjust the binary thresholds on a per-class basis. Potentially better we could correct the models with a small decision tree based correction model on top of our original generalising model.
+With a suitable workflow a small portion of the monitoring data can be sub-sampled & manually labelled.  Then we can fairly scale either the prediction scores themselves (for example with [temperature scaling](https://scikit-learn.org/stable/modules/calibration.html#temperature-scaling) or [Platt scaling](https://en.wikipedia.org/wiki/Platt_scaling)), or adjust the binary thresholds on a per-class basis. Potentially better, we could use the sub-sampled data to train small regression models on top of our original generalising deep learning model, with cross-validation to estimate uncertainty.
 
 The value-proposition here is for all training and calibration datasets to be made in a single unified form: Fully labelled 1-minute time-frequency boxes.  The metadata is used to create two independent splits:
 
