@@ -21,15 +21,15 @@ The long-term data storage can still be according to the needs of individual ann
 
 Whilst open-sourcing the training data, regional institutions should also be encouraged to make careful use of their date-time-location metadata to create and hold back independent test sets for model selection and calibration.
 
-<img src=".//images/anqa_diagram.svg" width="900">
+<img src=".//images/regional_datasets_models.svg" width="900">
 
 ## Motivation
 
-This work has come out of development of the *Kaytoo* model for the Department of Conservation (New Zealand).  The source data for that project came in multiple formats, some could not be used at all, whilst the rest were initially converted to the format used for BirdCLEF.  That format labels presence/absence of species for arbitrary length sound crops.  The model predictions for BirdCLEF models are segment level (5-second) multi-label presence-absence.
+This work has come out of development of the *Kaytoo* model for the Department of Conservation (New Zealand).  The source data for that project came in multiple formats, from various groups over 16 years.  Most most of the data could not be used at all, whilst the rest was initially converted to the format used for BirdCLEF.  The BirdCLEF format labels presence/absence of species for arbitrary length sound crops.  The model predictions for BirdCLEF models are segment level (5-second) multi-label presence-absence.
 
 Without annotations the Xeno-Canto and Inaturalist arbitrary length formats have a number of shortcomings: 
 
-* It it is inefficient trying to deliver any continuous improvement to the training dataset by reviewing the short crops.  It is much faster the reviewer to look at a fixed length (1-minute) soundscape with a suitable visualisation tool, and confirm or edit multiple annotations.  If short crops are needed for model training they can easily be extracted programatically.
+* It is inefficient trying to deliver any continuous improvement to the training dataset by reviewing the short crops.  It is much faster the reviewer to look at a fixed length (1-minute) soundscape with a suitable visualisation tool, and confirm or edit multiple annotations.  If short crops are needed for model training they can easily be extracted programatically.
 
 * It is hard to build strong models from training on the inherently weak-labelling in the Xeno-Canto data.  A large proportion of this data contains false negatives, whilst the training routine has no way to ensure sub-sampling contains sound the expected classes, leading to false positives during training.
 
@@ -41,7 +41,7 @@ On the model output side, uncalibrated segment-level predictions also have some 
 
 * Whilst the model quality (as measured by metrics like average precision, or ROC-AUC) for a given location may be consistent, the scale may not be.  For example a recorder in a windy location could produce a very different distribution to one placed in a sheltered position.  If the two were compared directly with the same threshold and no scaling for background noise, the result could be meaningless.
 
-With a suitable workflow a small portion of the monitoring data can be sub-sampled & manually labeled.  Then we can fairly scale either the prediction scores themselves (for example with [temperature scaling](https://scikit-learn.org/stable/modules/calibration.html#temperature-scaling) or [Platt scaling](https://en.wikipedia.org/wiki/Platt_scaling)), or the binary thresholds on a per-class basis. 
+With a suitable workflow a small portion of the monitoring data can be sub-sampled & manually labelled.  Then we can fairly scale either the prediction scores themselves (for example with [temperature scaling](https://scikit-learn.org/stable/modules/calibration.html#temperature-scaling) or [Platt scaling](https://en.wikipedia.org/wiki/Platt_scaling)), or adjust the binary thresholds on a per-class basis. Potentially better we could correct the models with a small decision tree based correction model on top of our original generalising model.
 
 The value-proposition here is for all training and calibration datasets to be made in a single unified form: Fully labelled 1-minute time-frequency boxes.  The metadata is used to create two independent splits:
 
